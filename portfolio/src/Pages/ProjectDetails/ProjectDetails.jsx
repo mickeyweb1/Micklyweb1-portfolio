@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router-dom";
 
 import {
   FiArrowLeft,
+  FiArrowRight,
   FiArrowUpRight,
   FiGithub,
   FiExternalLink,
