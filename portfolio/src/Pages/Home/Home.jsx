@@ -1,172 +1,778 @@
 import { Link } from "react-router-dom";
-import { FiGithub, FiArrowRight } from "react-icons/fi";
+
+import {
+  FiArrowRight,
+  FiArrowUpRight,
+  FiGithub,
+  FiCode,
+  FiLayers,
+  FiServer,
+  FiCheck,
+} from "react-icons/fi";
+
+import { projects } from "../../data/projects";
+
+import TechMarquee from "../../components/TechMarquee/TechMarquee";
 
 import "./Home.css";
-import TechMarquee from "../../components/TechMarquee/TechMarquee";
-import FeaturedProjects from "../../components/FeaturedProjects/FeaturedProjects";
+
+
+// ==========================================
+// FEATURED PROJECTS
+// ==========================================
+
+const featuredProjects = projects.filter(
+  (project) => project.featured
+);
+
+
+// ==========================================
+// CURRENTLY BUILDING
+// ==========================================
+
+const currentProject = projects.find(
+  (project) => project.status === "In progress"
+);
+
+
+// ==========================================
+// WHAT I BUILD
+// ==========================================
 
 const services = [
   {
-    title: "Interfaces people enjoy using",
-    text: "Responsive, accessible front ends built with React and Tailwind that look sharp on a phone and a big monitor alike.",
+    icon: FiCode,
+    number: "01",
+    title: "Frontend Development",
+
+    description:
+      "Responsive and accessible interfaces built with React, JavaScript and CSS.",
   },
+
   {
-    title: "Backends that hold up",
-    text: "APIs and data layers with Node, Express and MongoDB, with Firebase when it's the simpler, smarter choice.",
+    icon: FiServer,
+    number: "02",
+    title: "Backend Development",
+
+    description:
+      "APIs, authentication, database integration and server-side application logic.",
   },
+
   {
-    title: "Whole products, start to finish",
-    text: "From the first sketch to a deployed app: sign-in, data, live features, and the small details in between.",
+    icon: FiLayers,
+    number: "03",
+    title: "Full-stack Applications",
+
+    description:
+      "Connecting frontend and backend systems to build complete web applications.",
   },
 ];
+
+
+// ==========================================
+// PROJECT ARTWORK
+// ==========================================
+
+function ProjectArtwork({ project }) {
+  if (project.image) {
+    return (
+      <div className="work-card__image">
+        <img
+          src={project.image}
+          alt={`${project.title} project preview`}
+          loading="lazy"
+        />
+      </div>
+    );
+  }
+
+  return (
+    <div
+      className={`project-art project-art--${project.visual || "default"}`}
+    >
+      <div className="project-art__top">
+        <span>{project.category}</span>
+
+        <span className="project-art__symbol">
+          MW.
+        </span>
+      </div>
+
+      <div className="project-art__center">
+
+        <span className="project-art__small">
+          SELECTED PROJECT
+        </span>
+
+        <h3>
+          {project.title}
+          <span>.</span>
+        </h3>
+
+        <p>
+          {project.artLabel}
+        </p>
+
+      </div>
+
+      <div
+        className="project-art__decoration"
+        aria-hidden="true"
+      />
+
+      <div className="project-art__bottom">
+        <span>MICKEYWEB</span>
+
+        <span>01 / 04</span>
+      </div>
+    </div>
+  );
+}
+
+
+// ==========================================
+// PROJECT CARD
+// ==========================================
+
+function WorkCard({ project }) {
+  return (
+    <article className="work-card">
+
+      <Link
+        to={`/projects/${project.slug}`}
+        className="work-card__visual-link"
+        aria-label={`View ${project.title} project details`}
+      >
+        <ProjectArtwork project={project} />
+      </Link>
+
+
+      <div className="work-card__content">
+
+        <div className="work-card__topline">
+
+          <span className="work-card__category">
+            {project.category}
+          </span>
+
+          {project.status && (
+            <span className="work-card__status">
+              {project.status}
+            </span>
+          )}
+
+        </div>
+
+
+        <h3 className="work-card__title">
+          <Link to={`/projects/${project.slug}`}>
+            {project.title}
+          </Link>
+        </h3>
+
+
+        <p className="work-card__description">
+          {project.description}
+        </p>
+
+
+        <div className="work-card__technologies">
+
+          {project.technologies.slice(0, 5).map((technology) => (
+            <span key={technology}>
+              {technology}
+            </span>
+          ))}
+
+        </div>
+
+
+        <div className="work-card__footer">
+
+          <Link
+            to={`/projects/${project.slug}`}
+            className="work-card__details"
+          >
+            View case study
+
+            <FiArrowRight />
+          </Link>
+
+
+          {project.github && (
+            <a
+              href={project.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="work-card__github"
+              aria-label={`View ${project.title} source code`}
+            >
+              <FiGithub />
+            </a>
+          )}
+
+        </div>
+
+      </div>
+
+    </article>
+  );
+}
+
+
+// ==========================================
+// HOMEPAGE
+// ==========================================
 
 export default function Home() {
   return (
     <main className="home">
-      {/* HERO */}
-      <section className="hero">
-        <div className="hero__content">
-          <p className="hero__status">
-            <span className="hero__status-dot" aria-hidden="true"></span>
-            Open to jobs and freelance work
+
+
+      {/* ====================================
+          HERO SECTION
+      ==================================== */}
+
+      <section className="home-hero">
+
+        <div className="home-hero__content">
+
+          <div className="home-hero__eyebrow">
+
+            <span className="home-hero__indicator" />
+
+            <span>
+              FULL-STACK DEVELOPER
+            </span>
+
+            <span className="home-hero__separator">
+              /
+            </span>
+
+            <span>
+              PRODUCT BUILDER
+            </span>
+
+          </div>
+
+
+          <h1 className="home-hero__title">
+
+            I build software that
+
+            <span>
+              solves real problems.
+            </span>
+
+          </h1>
+
+
+          <p className="home-hero__description">
+
+            I'm Kayode Ogunleye, a developer focused on building
+            useful web applications, AI-powered products and
+            digital solutions for real-world problems.
+
           </p>
 
-          <p className="hero__small">Hi, I'm</p>
 
-          <h1 className="hero__title">Kayode Ogunleye</h1>
+          <div className="home-hero__actions">
 
-          <p className="hero__tagline">Turning curiosity into code.</p>
+            <Link
+              to="/projects"
+              className="home-btn home-btn--primary"
+            >
+              Explore my work
 
-          <h2 className="hero__role">
-            Full Stack Developer and Aspiring Software Engineer
-          </h2>
-
-          <p className="hero__description">
-            I build web apps from the first pixel to the last database query. I
-            like learning in the open, shipping things that actually work, and
-            getting a little better with every project. Looking for a developer
-            for your team, or someone to build your idea? Let's talk.
-          </p>
-
-          <div className="hero__buttons">
-            <Link to="/projects" className="hero__primary">
-              See my work
               <FiArrowRight />
             </Link>
 
-            <Link to="/contact" className="hero__secondary">
-              Say hello
+
+            <Link
+              to="/contact"
+              className="home-btn home-btn--secondary"
+            >
+              Let's talk
+
+              <FiArrowUpRight />
             </Link>
+
           </div>
 
-          <div className="hero__social">
+
+          <div className="home-hero__social">
+
             <a
               href="https://github.com/mickeyweb1"
               target="_blank"
-              rel="noreferrer"
-              aria-label="Visit my GitHub profile"
+              rel="noopener noreferrer"
             >
               <FiGithub />
-              <span>github.com/mickeyweb1</span>
+
+              github.com/mickeyweb1
+
+              <FiArrowUpRight />
             </a>
+
           </div>
+
         </div>
 
-        <div className="hero__card">
-          <div className="hero__card-header">
-            <div className="hero__card-dots">
-              <span className="dot red"></span>
-              <span className="dot yellow"></span>
-              <span className="dot green"></span>
+
+        {/* DEVELOPER CODE CARD */}
+
+        <div className="developer-card">
+
+          <div className="developer-card__header">
+
+            <div className="developer-card__dots">
+              <span />
+              <span />
+              <span />
             </div>
-            <span className="hero__card-title">developer.config.js</span>
-            <span className="online-status">Available</span>
+
+            <span>
+              developer.js
+            </span>
+
+            <span className="developer-card__status">
+              Online
+            </span>
+
           </div>
 
-          <div className="hero__code">
+
+          <div className="developer-card__body">
+
             <p>
-              <span className="code-keyword">const</span>{" "}
-              <span className="code-variable">developer</span> = {"{"}
+              <span className="syntax-purple">const</span>{" "}
+              <span className="syntax-blue">developer</span> = {"{"}
             </p>
+
             <p className="code-indent">
-              name: <span className="code-string">"Kayode Ogunleye"</span>,
+              name:{" "}
+              <span className="syntax-green">
+                "Kayode Ogunleye"
+              </span>,
             </p>
+
             <p className="code-indent">
-              role: <span className="code-string">"Full Stack Developer"</span>,
+              brand:{" "}
+              <span className="syntax-green">
+                "MickeyWeb"
+              </span>,
             </p>
-            <p className="code-indent">stack: [</p>
+
+            <p className="code-indent">
+              role:{" "}
+              <span className="syntax-green">
+                "Full-stack Developer"
+              </span>,
+            </p>
+
+            <p className="code-indent">
+              frontend: [
+            </p>
+
             <p className="code-indent-double">
-              <span className="code-string">"React"</span>,{" "}
-              <span className="code-string">"Node.js"</span>,{" "}
-              <span className="code-string">"Express"</span>,
+              <span className="syntax-yellow">
+                "React",
+              </span>
             </p>
+
             <p className="code-indent-double">
-              <span className="code-string">"MongoDB"</span>,{" "}
-              <span className="code-string">"Tailwind"</span>,{" "}
-              <span className="code-string">"Firebase"</span>
+              <span className="syntax-yellow">
+                "JavaScript",
+              </span>
             </p>
-            <p className="code-indent">],</p>
+
+            <p className="code-indent-double">
+              <span className="syntax-yellow">
+                "CSS"
+              </span>
+            </p>
+
             <p className="code-indent">
-              building: <span className="code-string">"Noted"</span>,
+              ],
             </p>
+
             <p className="code-indent">
-              lookingFor: [<span className="code-string">"a team"</span>,{" "}
-              <span className="code-string">"clients"</span>],
+              backend: [
             </p>
+
+            <p className="code-indent-double">
+              <span className="syntax-yellow">
+                "Node.js",
+              </span>
+            </p>
+
+            <p className="code-indent-double">
+              <span className="syntax-yellow">
+                "Express",
+              </span>
+            </p>
+
+            <p className="code-indent-double">
+              <span className="syntax-yellow">
+                "MongoDB"
+              </span>
+            </p>
+
             <p className="code-indent">
-              available: <span className="code-boolean">true</span>
+              ],
             </p>
-            <p>{"}"};</p>
+
+            <p className="code-indent">
+              currentlyBuilding:{" "}
+              <span className="syntax-green">
+                "Noted"
+              </span>
+            </p>
+
+            <p>
+              {"};"}
+            </p>
+
           </div>
+
+
+          <div className="developer-card__footer">
+
+            <span>
+              <FiCheck />
+              Building and learning
+            </span>
+
+            <span>
+              2026
+            </span>
+
+          </div>
+
         </div>
+
       </section>
 
-      <TechMarquee />
 
-      {/* WHAT I DO */}
-      <section className="home-section services">
-        <h2 className="home-section__title">What I can build for you</h2>
-        <ul className="services__list">
-          {services.map((item) => (
-            <li key={item.title} className="services__item">
-              <h3>{item.title}</h3>
-              <p>{item.text}</p>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {/* ====================================
+          TECHNOLOGIES
+      ==================================== */}
 
-      {/* CURRENTLY BUILDING */}
-      <section className="home-section">
-        <div className="building">
-          <h2 className="building__title">Right now: Noted</h2>
-          <p className="building__text">
-            A quiz platform with timed tests, a live game-show mode and
-            AI-generated questions. It's still a work in progress, and I'm
-            learning a lot building it.
-          </p>
-          <Link to="/projects" className="building__link">
-            Follow the progress
+      <div className="home-tech">
+
+        <p className="home-tech__label">
+          TECHNOLOGIES I WORK WITH
+        </p>
+
+        <TechMarquee />
+
+      </div>
+
+
+      {/* ====================================
+          SELECTED WORK
+      ==================================== */}
+
+      <section
+        className="home-section home-work"
+        id="work"
+      >
+
+        <div className="home-section__header">
+
+          <div>
+
+            <p className="home-section__eyebrow">
+              01 / SELECTED WORK
+            </p>
+
+            <h2>
+              Things I've built.
+            </h2>
+
+          </div>
+
+
+          <Link
+            to="/projects"
+            className="home-section__view-all"
+          >
+            View all projects
+
+            <FiArrowUpRight />
           </Link>
+
         </div>
+
+
+        <p className="home-section__description">
+
+          A selection of applications and digital products I've
+          worked on, from AI-powered learning tools to business
+          management software.
+
+        </p>
+
+
+        <div className="work-grid">
+
+          {featuredProjects.map((project) => (
+            <WorkCard
+              key={project.slug}
+              project={project}
+            />
+          ))}
+
+        </div>
+
       </section>
 
-      <FeaturedProjects />
 
-      {/* CLOSING CTA */}
-      <section className="home-section">
-        <div className="cta">
-          <h2 className="cta__title">Have a role or a project in mind?</h2>
-          <p className="cta__text">
-            I'm friendly, reliable and always learning. Tell me what you're
-            working on and I'll get back to you.
+      {/* ====================================
+          WHAT I DO
+      ==================================== */}
+
+      <section className="home-section home-services">
+
+        <div className="home-section__header">
+
+          <div>
+
+            <p className="home-section__eyebrow">
+              02 / WHAT I DO
+            </p>
+
+            <h2>
+              From ideas to working software.
+            </h2>
+
+          </div>
+
+        </div>
+
+
+        <div className="services-grid">
+
+          {services.map((service) => {
+
+            const Icon = service.icon;
+
+            return (
+
+              <article
+                key={service.number}
+                className="service-card"
+              >
+
+                <div className="service-card__top">
+
+                  <span>
+                    {service.number}
+                  </span>
+
+                  <Icon />
+
+                </div>
+
+
+                <h3>
+                  {service.title}
+                </h3>
+
+
+                <p>
+                  {service.description}
+                </p>
+
+              </article>
+
+            );
+
+          })}
+
+        </div>
+
+      </section>
+
+
+      {/* ====================================
+          CURRENTLY BUILDING
+      ==================================== */}
+
+      {currentProject && (
+
+        <section className="home-current">
+
+          <div className="home-current__content">
+
+            <p className="home-section__eyebrow">
+              03 / CURRENTLY BUILDING
+            </p>
+
+
+            <span className="home-current__status">
+              <span />
+              In development
+            </span>
+
+
+            <h2>
+              {currentProject.title}
+            </h2>
+
+
+            <p>
+              {currentProject.description}
+            </p>
+
+
+            <Link
+              to={`/projects/${currentProject.slug}`}
+              className="home-current__link"
+            >
+              Explore the project
+
+              <FiArrowRight />
+            </Link>
+
+          </div>
+
+
+          <div className="home-current__side">
+
+            <span>
+              PROJECT
+            </span>
+
+            <strong>
+              {currentProject.category}
+            </strong>
+
+            <span>
+              TECHNOLOGIES
+            </span>
+
+            <div className="home-current__tech">
+
+              {currentProject.technologies.map((tech) => (
+                <span key={tech}>
+                  {tech}
+                </span>
+              ))}
+
+            </div>
+
+            {currentProject.github && (
+
+              <a
+                href={currentProject.github}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <FiGithub />
+
+                View on GitHub
+
+                <FiArrowUpRight />
+              </a>
+
+            )}
+
+          </div>
+
+        </section>
+
+      )}
+
+
+      {/* ====================================
+          ABOUT INTRODUCTION
+      ==================================== */}
+
+      <section className="home-section home-about">
+
+        <div>
+
+          <p className="home-section__eyebrow">
+            04 / ABOUT ME
           </p>
-          <Link to="/contact" className="hero__primary cta__button">
-            Get in touch
+
+          <h2>
+            Curiosity drives what I build.
+          </h2>
+
+        </div>
+
+
+        <div className="home-about__content">
+
+          <p>
+
+            I enjoy understanding how software works,
+            identifying problems and turning ideas into
+            useful applications.
+
+          </p>
+
+          <p>
+
+            My main interests are full-stack web development,
+            AI integration and building technology that
+            makes everyday processes easier.
+
+          </p>
+
+
+          <Link
+            to="/about"
+            className="home-about__link"
+          >
+            More about me
+
             <FiArrowRight />
           </Link>
+
         </div>
+
       </section>
+
+
+      {/* ====================================
+          CONTACT CTA
+      ==================================== */}
+
+      <section className="home-cta">
+
+        <div className="home-cta__content">
+
+          <p>
+            HAVE A PROJECT IN MIND?
+          </p>
+
+          <h2>
+            Let's build something useful.
+          </h2>
+
+          <span>
+            Have an idea, a project or an opportunity?
+            Let's discuss it.
+          </span>
+
+        </div>
+
+
+        <Link
+          to="/contact"
+          className="home-cta__button"
+        >
+          Get in touch
+
+          <FiArrowUpRight />
+        </Link>
+
+      </section>
+
+
     </main>
   );
 }
