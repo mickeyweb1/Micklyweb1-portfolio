@@ -1479,3 +1479,151 @@
   }
 
 }
+
+
+/* =================================
+   REFINED WARM COLOUR THEME
+================================= */
+
+.home-hero__indicator {
+  background: #8fa66e;
+  box-shadow: 0 0 0 4px rgba(143, 166, 110, 0.14);
+}
+
+.home-btn--primary {
+  box-shadow: 0 8px 20px rgba(208, 102, 77, 0.16);
+}
+
+.developer-card,
+.home-current {
+  background: #233b32;
+  box-shadow: 0 25px 65px rgba(35, 59, 50, 0.14);
+}
+
+.developer-card__header,
+.developer-card__footer {
+  color: #c2d0c3;
+}
+
+.developer-card__body {
+  color: #f0f3e9;
+}
+
+.syntax-purple {
+  color: #e2bed0;
+}
+
+.syntax-blue {
+  color: #b9d9d1;
+}
+
+.syntax-green {
+  color: #c4df9b;
+}
+
+.syntax-yellow {
+  color: #f0d69a;
+}
+
+.work-card:hover {
+  border-color: #cbd6c7;
+}
+
+.work-card__image {
+  background: #eeefe8;
+}
+
+.project-art {
+  background: #edf0e8;
+  color: #233b32;
+}
+
+.project-art__center h3 span {
+  color: var(--accent);
+}
+
+.project-art__decoration {
+  border-color: rgba(35, 59, 50, 0.15);
+  box-shadow:
+    0 0 0 25px rgba(35, 59, 50, 0.035),
+    0 0 0 55px rgba(35, 59, 50, 0.025);
+}
+
+.project-art--noted {
+  background: linear-gradient(135deg, #edf2e5, #dbe7c8);
+  color: #233b32;
+}
+
+.project-art--workwave {
+  background: linear-gradient(135deg, #f8eee6, #edd8c9);
+  color: #704b3e;
+}
+
+.project-art--nuvora {
+  background: linear-gradient(135deg, #edf0e8, #dce5d4);
+  color: #3e5a44;
+}
+
+.project-art--lumiere {
+  background: linear-gradient(135deg, #f8f0e9, #ead8ca);
+  color: #6b5044;
+}
+
+.project-art--noted .project-art__decoration,
+.project-art--workwave .project-art__decoration,
+.project-art--nuvora .project-art__decoration,
+.project-art--lumiere .project-art__decoration {
+  border-color: rgba(35, 59, 50, 0.18);
+}
+
+.work-card__status {
+  background: #edf1e7;
+  color: #587044;
+}
+
+.service-card:hover {
+  border-color: #cbd6c7;
+}
+
+.home-current .home-section__eyebrow,
+.home-current__side > span {
+  color: #c6d99c;
+}
+
+.home-current__status {
+  border-color: rgba(185, 216, 115, 0.25);
+  background: rgba(185, 216, 115, 0.08);
+  color: #dce9c4;
+}
+
+.home-current__status span {
+  background: #b9d873;
+}
+
+.home-current__content > p:not(.home-section__eyebrow) {
+  color: #d0dbd0;
+}
+
+.home-current__link,
+.home-current__side > a {
+  color: #d4e2b7;
+}
+
+.home-current__side > span {
+  color: #c6d99c;
+}
+
+.home-current__tech span {
+  color: #e0e9dc;
+}
+
+.home-cta {
+  border-color: #dce2da;
+  background:
+    radial-gradient(
+      circle at 90% 10%,
+      rgba(208, 102, 77, 0.07),
+      transparent 35%
+    ),
+    #fbfcf9;
+}
