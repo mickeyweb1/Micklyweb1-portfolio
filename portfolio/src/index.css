@@ -1,8 +1,7 @@
 @import "@fontsource/inter/400.css";
 @import "@fontsource/inter/500.css";
 @import "@fontsource/inter/600.css";
-@import "@fontsource/cormorant-garamond/500.css";
-@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/inter/700.css";
 @import "@fontsource/jetbrains-mono/400.css";
 
 * {
@@ -13,61 +12,90 @@
 
 :root {
   font-family: "Inter", sans-serif;
-  color: #202b26;
-  background: #f3f5f0;
+
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 
-  --bg: #f3f5f0;
-  --surface: #fbfcf9;
+  /* BACKGROUNDS */
+
+  --bg: #f6f9fe;
+  --surface: #ffffff;
   --card: #ffffff;
-  --border: #dce2da;
-  --text: #202b26;
-  --muted: #65716a;
-  --accent: #e75f43;
-  --accent-hover: #c84931;
-  --accent-soft: #f9e4dc;
-  --green: #b9d873;
-  --deep-green: #233b32;
-  --font-display: "Cormorant Garamond", Georgia, serif;
+
+  /* COLORS */
+
+  --border: #e0e8f2;
+
+  --text: #172b45;
+  --muted: #64758b;
+
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
+  --accent-soft: #eaf2ff;
+
+  --green: #cbdfff;
+  --deep-green: #102b4e;
+
+  /* TYPOGRAPHY */
+
+  --font-display: "Inter", sans-serif;
   --font-body: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
-  --radius: 8px;
+
+  /* SHAPES */
+
+  --radius: 12px;
+
+  /* SHADOWS */
+
+  --shadow-sm:
+    0 2px 8px rgba(15, 42, 78, 0.04);
+
+  --shadow-md:
+    0 12px 35px rgba(15, 42, 78, 0.07);
+
+  --shadow-lg:
+    0 25px 65px rgba(15, 42, 78, 0.12);
 }
 
 html {
   min-width: 320px;
   scroll-behavior: smooth;
-  scroll-padding-top: 88px;
+  scroll-padding-top: 90px;
 }
 
 body {
   min-width: 320px;
   min-height: 100vh;
+
+  background: var(--bg);
   color: var(--text);
-  background-color: var(--bg);
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(35, 59, 50, 0.018) 0,
-    rgba(35, 59, 50, 0.018) 1px,
-    transparent 1px,
-    transparent 5px
-  );
+
   font-family: var(--font-body);
-  line-height: 1.6;
+  line-height: 1.65;
+}
+
+#root {
+  min-height: 100vh;
 }
 
 button,
 input,
-textarea {
+textarea,
+select {
   font: inherit;
 }
 
 button,
 a {
   -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
 }
 
 a:focus-visible,
@@ -79,46 +107,68 @@ textarea:focus-visible {
 }
 
 ::selection {
-  color: var(--text);
-  background: var(--green);
+  color: #ffffff;
+  background: var(--accent);
 }
+
+/* GLOBAL PAGE LINKS */
 
 .content-page__eyebrow {
   margin: 0 0 0.9rem;
+
   color: var(--accent);
+
   font-family: var(--font-mono);
   font-size: 0.72rem;
+
   text-transform: uppercase;
 }
 
 .content-page__link {
   display: inline-flex;
   align-items: center;
+
   min-height: 44px;
+
   margin-top: 2rem;
   padding: 0.65rem 1rem;
-  border: 1px solid var(--text);
-  border-radius: 6px;
+
+  border: 1px solid var(--border);
+  border-radius: 8px;
+
   color: var(--text);
+
   font-size: 0.82rem;
   font-weight: 600;
+
   text-decoration: none;
-  transition: color 160ms ease, background 160ms ease, border-color 160ms ease;
+
+  transition:
+    color 180ms ease,
+    background 180ms ease,
+    border-color 180ms ease;
 }
 
 .content-page__link:hover {
-  border-color: var(--text);
-  background: var(--text);
-  color: #fff;
+  border-color: var(--accent);
+
+  background: var(--accent);
+
+  color: #ffffff;
 }
+
+/* ACCESSIBILITY */
 
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     scroll-behavior: auto !important;
+
     animation-duration: 0.01ms !important;
+
     animation-iteration-count: 1 !important;
+
     transition-duration: 0.01ms !important;
   }
 }
