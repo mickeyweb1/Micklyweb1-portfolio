@@ -740,3 +740,39 @@
   }
 
 }
+
+/* =================================
+   WARM PROJECT DETAIL THEME
+================================= */
+
+.project-details__index {
+  color: #c4cec1;
+}
+
+.project-details__preview {
+  background: #edf0e8;
+}
+
+.project-details__art {
+  background: linear-gradient(135deg, #edf2e5, #dbe7c8);
+  color: #233b32;
+}
+
+.project-details__art--workwave {
+  background: linear-gradient(135deg, #f8eee6, #edd8c9);
+  color: #704b3e;
+}
+
+.project-details__art--nuvora {
+  background: linear-gradient(135deg, #edf0e8, #dce5d4);
+  color: #3e5a44;
+}
+
+.project-details__art--lumiere {
+  background: linear-gradient(135deg, #f8f0e9, #ead8ca);
+  color: #6b5044;
+}
+
+.case-study-card--contribution {
+  border-color: #ead8ce;
+}
