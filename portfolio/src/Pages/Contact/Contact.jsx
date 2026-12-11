@@ -29,108 +29,30 @@ export default function Contact() {
   };
 
   return (
-    <main className="contact">
+    <main className="contact">text
       <section className="contact__container">
         <div className="contact__header">
-          <p className="contact__small">Get In Touch</p>
-          <h1 className="contact__title">Let's Work Together</h1>
-          <p className="contact__description">
-            Have a project in mind or want to talk about software? Send a note and I will get back to you.
-          </p>
-        </div>
+  <p className="contact__small">
+    START A CONVERSATION
+  </p>
 
-        <div className="contact__content">
-          {/* Contact Information */}
-          <div className="contact__info">
-            <div className="contact__info-card">
-              <FiMail className="contact__icon" />
-              <div>
-                <h3>Email</h3>
-                <a href="mailto:anuoluwajanet90@gmail.com">anuoluwajanet90@gmail.com</a>
-              </div>
-            </div>
+  <h1 className="contact__title">
+    Have a project in mind?
+  </h1>
 
-            <div className="contact__info-card">
-              <FiGithub className="contact__icon" />
-              <div>
-                <h3>GitHub</h3>
-                <a href="https://github.com/mickeyweb1" target="_blank" rel="noreferrer">
-                  github.com/mickeyweb1
-                </a>
-              </div>
-            </div>
-          </div>
+  <p className="contact__description">
+    Tell me what you're trying to build, what problem
+    you're facing or what you'd like to improve.
 
-          {/* Contact Form */}
-          <form className="contact__form" onSubmit={handleSubmit}>
-            {isSubmitted ? (
-              <div className="contact__success">
-                <FiCheckCircle className="success__icon" />
-                <h3>Your message is ready</h3>
-                <p>Your email app should open with the message ready to send. If it did not, email me directly.</p>
-              </div>
-            ) : (
-              <>
-                <div className="form__group">
-                  <label htmlFor="name">Name</label>
-                  <input
-                    type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    placeholder="Your Name"
-                    required
-                  />
-                </div>
+    Whether it's a website, a full-stack application or
+    an existing product, I'm interested in understanding
+    the idea and exploring how I can help.
+  </p>
 
-                <div className="form__group">
-                  <label htmlFor="email">Email</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    placeholder="your.email@example.com"
-                    required
-                  />
-                </div>
-
-                <div className="form__group">
-                  <label htmlFor="subject">Subject</label>
-                  <input
-                    type="text"
-                    id="subject"
-                    name="subject"
-                    value={formData.subject}
-                    onChange={handleChange}
-                    placeholder="Project Inquiry"
-                    required
-                  />
-                </div>
-
-                <div className="form__group">
-                  <label htmlFor="message">Message</label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Tell me about your project..."
-                    rows="5"
-                    required
-                  ></textarea>
-                </div>
-
-                <button type="submit" className="form__submit">
-                  Send Message
-                  <FiSend />
-                </button>
-              </>
-            )}
-          </form>
-        </div>
+  <p className="contact__description">
+    Share a few details below and I'll review your message.
+  </p>
+</div>
       </section>
     </main>
   );
