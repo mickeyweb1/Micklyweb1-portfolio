@@ -1,4 +1,5 @@
-import { useState } from "react";
+
+import { useEffect, useState } from "react";
 import { NavLink } from "react-router-dom";
 import { FiGithub, FiMenu, FiX } from "react-icons/fi";
 
@@ -15,89 +16,117 @@ const navLinks = [
 export default function Navbar() {
   const [open, setOpen] = useState(false);
 
-  const closeMenu = () => {
-    setOpen(false);
-  };
+  const closeMenu = () => setOpen(false);
+
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      if (event.key === "Escape") {
+        closeMenu();
+      }
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   return (
     <header className="navbar">
       <div className="navbar__container">
-        {/* Logo */}
-        <NavLink to="/" className="navbar__logo" onClick={closeMenu}>
+        <NavLink
+          to="/"
+          className="navbar__logo"
+          onClick={closeMenu}
+          aria-label="MickeyWeb home"
+        >
           <span className="navbar__logo-mark">MW</span>
           <span className="navbar__logo-name">MickeyWeb</span>
         </NavLink>
 
-        {/* Desktop Navigation */}
-        <nav className="navbar__links">
+        <nav className="navbar__links" aria-label="Main navigation">
           {navLinks.map((link) => (
-            <NavLink key={link.name} to={link.path} className="navbar__link">
+            <NavLink
+              key={link.name}
+              to={link.path}
+              end={link.path === "/"}
+              className="navbar__link"
+            >
               {link.name}
             </NavLink>
           ))}
         </nav>
 
-        {/* Right Actions */}
         <div className="navbar__actions">
-          {/* GitHub Icon (Desktop) */}
           <a
             href="https://github.com/mickeyweb1"
             target="_blank"
-            rel="noreferrer"
+            rel="noopener noreferrer"
             className="navbar__github"
-            aria-label="GitHub Profile"
+            aria-label="GitHub profile"
           >
             <FiGithub />
           </a>
 
-          <NavLink to="/contact" className="navbar__hire">
+          <NavLink
+            to="/contact"
+            className="navbar__hire"
+            onClick={closeMenu}
+          >
             Hire Me
           </NavLink>
 
-          <button 
-            className="navbar__menu-btn" 
-            onClick={() => setOpen(!open)}
+          <button
+            type="button"
+            className="navbar__menu-btn"
+            onClick={() => setOpen((previous) => !previous)}
             aria-expanded={open}
-            aria-label="Toggle navigation menu"
+            aria-controls="mobile-navigation"
+            aria-label={open ? "Close navigation menu" : "Open navigation menu"}
           >
             {open ? <FiX /> : <FiMenu />}
           </button>
         </div>
       </div>
 
-      {/* Mobile Menu */}
-      <div className={open ? "navbar__mobile active" : "navbar__mobile"}>
+      <nav
+        id="mobile-navigation"
+        className={`navbar__mobile ${open ? "active" : ""}`}
+        aria-label="Mobile navigation"
+        aria-hidden={!open}
+      >
         {navLinks.map((link) => (
-          <NavLink 
-            key={link.name} 
-            to={link.path} 
-            className="navbar__mobile-link" 
+          <NavLink
+            key={link.name}
+            to={link.path}
+            end={link.path === "/"}
+            className="navbar__mobile-link"
             onClick={closeMenu}
           >
             {link.name}
           </NavLink>
         ))}
-        
-        {/* GitHub Icon + Text (Mobile) */}
+
         <a
           href="https://github.com/mickeyweb1"
           target="_blank"
-          rel="noreferrer"
+          rel="noopener noreferrer"
           className="navbar__mobile-link"
           onClick={closeMenu}
-          style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}
         >
-          <FiGithub /> GitHub
+          <FiGithub />
+          GitHub
         </a>
 
-        <NavLink 
-          to="/contact" 
-          className="navbar__mobile-link navbar__hire--mobile" 
+        <NavLink
+          to="/contact"
+          className="navbar__mobile-link navbar__hire--mobile"
           onClick={closeMenu}
         >
           Hire Me
         </NavLink>
-      </div>
+      </nav>
     </header>
   );
 }
