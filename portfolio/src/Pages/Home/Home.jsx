@@ -13,6 +13,7 @@ import {
 import { projects } from "../../data/projects";
 
 import TechMarquee from "../../components/TechMarquee/TechMarquee";
+import Reveal from "../../components/Reveal/Reveal";
 
 import "./Home.css";
 
@@ -45,8 +46,8 @@ const services = [
     number: "01",
     title: "Frontend Development",
 
-    description:
-      "Responsive and accessible interfaces built with React, JavaScript and CSS.",
+   description:
+  "I build responsive interfaces that help visitors understand your product, navigate easily and complete important tasks.",
   },
 
   {
@@ -55,7 +56,7 @@ const services = [
     title: "Backend Development",
 
     description:
-      "APIs, authentication, database integration and server-side application logic.",
+  "I develop APIs, authentication systems and database integrations that connect your application and manage its data.",
   },
 
   {
@@ -63,8 +64,8 @@ const services = [
     number: "03",
     title: "Full-stack Applications",
 
-    description:
-      "Connecting frontend and backend systems to build complete web applications.",
+  description:
+  "I bring interfaces, server logic and databases together to create complete applications built around real user needs.",
   },
 ];
 
@@ -134,8 +135,13 @@ function ProjectArtwork({ project }) {
 // PROJECT CARD
 // ==========================================
 
-function WorkCard({ project }) {
+function WorkCard({ project, index }) {
   return (
+    <Reveal
+      as="article"
+      className="work-card"
+      delay={Math.min(index * 0.12, 0.36)}
+    >
     <article className="work-card">
 
       <Link
@@ -216,6 +222,7 @@ function WorkCard({ project }) {
       </div>
 
     </article>
+        </Reveal>
   );
 }
 
@@ -267,13 +274,16 @@ export default function Home() {
           </h1>
 
 
-          <p className="home-hero__description">
+         <p className="home-hero__description">
+  I'm Kayode Ogunleye, a full-stack developer focused on building
+  practical web applications that solve real problems.
 
-            I'm Kayode Ogunleye, a developer focused on building
-            useful web applications, AI-powered products and
-            digital solutions for real-world problems.
+  I work across frontend interfaces, backend APIs, databases and
+  AI integrations to turn ideas into software people can actually use.
 
-          </p>
+  From education platforms to business management tools, I enjoy
+  building technology that makes everyday tasks easier.
+</p>
 
 
           <div className="home-hero__actions">
@@ -516,12 +526,13 @@ export default function Home() {
 
         <div className="work-grid">
 
-          {featuredProjects.map((project) => (
-            <WorkCard
-              key={project.slug}
-              project={project}
-            />
-          ))}
+        {featuredProjects.map((project, index) => (
+  <WorkCard
+    key={project.slug}
+    project={project}
+    index={index}
+  />
+))}
 
         </div>
 
@@ -593,6 +604,60 @@ export default function Home() {
         </div>
 
       </section>
+
+      {/* HOW I WORK */}
+
+<Reveal as="section" className="home-section home-process">
+  <div className="home-section__header">
+    <div>
+      <p className="home-section__eyebrow">
+        03 / HOW I WORK
+      </p>
+
+      <h2>
+        A thoughtful approach from idea to launch.
+      </h2>
+    </div>
+  </div>
+
+  <p className="home-section__description">
+    Good development starts with understanding the problem.
+    I prefer a clear plan, useful progress updates and
+    solutions that make sense for the people using the product.
+  </p>
+
+  <div className="process-grid">
+    <article className="process-card">
+      <span>01</span>
+      <h3>Understand the goal</h3>
+      <p>
+        First, I learn what you are trying to achieve,
+        who the application is for and what problem needs
+        to be solved.
+      </p>
+    </article>
+
+    <article className="process-card">
+      <span>02</span>
+      <h3>Plan and build</h3>
+      <p>
+        I break the work into manageable parts, design
+        the interface and develop the features needed
+        to make the product useful.
+      </p>
+    </article>
+
+    <article className="process-card">
+      <span>03</span>
+      <h3>Test and improve</h3>
+      <p>
+        I check important user journeys, fix issues and
+        refine the experience so the application is
+        ready for its intended users.
+      </p>
+    </article>
+  </div>
+</Reveal>
 
 
       {/* ====================================
